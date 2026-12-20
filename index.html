@@ -175,6 +175,9 @@
     font-family: "SF Mono", ui-monospace, Menlo, monospace;
   }
   .ref-item .ref-val { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ref-item-stack { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .ref-item-stack .ref-cls { white-space: nowrap; }
+  .ref-item-stack .ref-val-wrap { width: 100%; }
   .ref-note {
     border-radius: 6px; padding: 10px 12px; margin-bottom: 6px;
     border: 1px solid rgba(0, 52, 113, 0.12);
@@ -800,7 +803,7 @@ BODY.forEach(t => bWrap.appendChild(typeRow(t)));
 /* Only the classes actually used in the type scale above, grouped with plain values. */
 const REFERENCE = [
   { group:'Font Family', items:[
-    { cls:'font-sans', val:'ui-sans-serif, system-ui, sans-serif' },
+    { cls:'font-sans', label:'font-sans (current)', val:'ui-sans-serif, system-ui, sans-serif' },
     { note:true, tone:'ref-note-preferred', cls:'font-sans (preferred)', val:'Inter',
       face:'"Inter", sans-serif',
       text:'Inter is the preferred webfont.' },
@@ -872,9 +875,9 @@ REFERENCE.forEach(g => {
       return;
     }
     const btn = document.createElement('button');
-    btn.className = 'ref-item';
+    btn.className = it.label ? 'ref-item ref-item-stack' : 'ref-item';
     const swatch = it.color ? `<span class="ref-swatch" style="background:${it.color}"></span>` : '';
-    btn.innerHTML = `<span class="ref-cls">${it.cls}</span>`
+    btn.innerHTML = `<span class="ref-cls">${it.label || it.cls}</span>`
       + `<span class="ref-val-wrap">${swatch}<span class="ref-val">${it.val}</span></span>`;
     btn.addEventListener('click', () => {
       copy(it.cls);
