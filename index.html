@@ -383,7 +383,7 @@ const HEADINGS = [
     render:{ size:'66px', line:'1.1', spacing:'-0.025em', weight:200, color:'#003471' },
     specs:[
       { label:'Size (mobile)',   cls:'text-4xl' },
-      { label:'Size (≥768px)',   cls:'md:!text-[66px]' },
+      { label:'Size (≥768px)',   cls:'md:text-[66px]' },
       { label:'Line',            cls:'leading-[1.1]' },
       { label:'Tracking',        cls:'tracking-tight' },
       { label:'Weight',          cls:'font-extralight' },
@@ -397,8 +397,8 @@ const HEADINGS = [
     render:{ size:'60px', line:'1', spacing:'-1.5px', weight:200, color:'#003471' },
     specs:[
       { label:'Size (mobile)',   cls:'text-3xl' },
-      { label:'Size (≥768px)',   cls:'md:!text-4xl' },
-      { label:'Size (≥1024px)',  cls:'lg:!text-6xl' },
+      { label:'Size (≥768px)',   cls:'md:text-4xl' },
+      { label:'Size (≥1024px)',  cls:'lg:text-6xl' },
       { label:'Line (mobile)',   cls:'leading-tight' },
       { label:'Line (≥768px)',   cls:'md:leading-10' },
       { label:'Line (≥1024px)',  cls:'lg:leading-none' },
@@ -530,9 +530,9 @@ const REFERENCE = [
   { group:'Font Size', items:[
     { cls:'text-3xl',        val:'30px · 1.875rem' },
     { cls:'text-4xl',        val:'36px · 2.25rem' },
-    { cls:'md:!text-4xl',    val:'36px · 2.25rem (≥768px)' },
-    { cls:'md:!text-[66px]', val:'66px (≥768px)' },
-    { cls:'lg:!text-6xl',    val:'60px · 3.75rem (≥1024px)' },
+    { cls:'md:text-4xl',    val:'36px · 2.25rem (≥768px)' },
+    { cls:'md:text-[66px]', val:'66px (≥768px)' },
+    { cls:'lg:text-6xl',    val:'60px · 3.75rem (≥1024px)' },
     { cls:'text-[30px]',     val:'30px (arbitrary)' },
     { cls:'text-[21px]',     val:'21px (arbitrary)' },
     { cls:'text-lg',         val:'18px · 1.125rem' },
