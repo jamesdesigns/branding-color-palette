@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brand Style Guide</title>
+<title>ASEAGLOBAL Brand Style Guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;600&display=swap" rel="stylesheet">
@@ -29,6 +29,8 @@
     --gray:           #C6D0DC;
     --gray-pale:      #DDE7F2;
     --gray-ice:       #E8F3FB;
+    /* ---- TEXT ---- */
+    --ink-muted:      #5C6A82;
 
     --ink: #1c1e22;
     --muted: #6a6f77;
@@ -66,7 +68,7 @@
   }
   .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
   .section-label {
-    font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+    font-size: 16px; font-weight: 700; letter-spacing: 0.12em;
     text-transform: uppercase; margin: 0; color: var(--ink);
   }
   .section-sub { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
@@ -107,6 +109,7 @@
   .name { font-size: 13px; font-weight: 600; margin: 10px 0 6px; }
   .meta { font-size: 11px; line-height: 1.55; color: var(--muted); font-variant-numeric: tabular-nums; }
   .meta .hex { color: var(--ink); font-weight: 600; }
+  .meta .cls { color: var(--ink); font-weight: 600; font-family: "SF Mono", ui-monospace, Menlo, monospace; }
 
   /* ---- CSS VARS BLOCK ---- */
   .code-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
@@ -139,7 +142,7 @@
     padding: 24px 20px; min-height: 108px;
     display: flex; align-items: center;
   }
-  .type-sample { font-family: "Inter", sans-serif; color: var(--ink); line-height: 1.05; }
+  .type-sample { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif; color: var(--ink); line-height: 1.05; }
   .type-body-inner { padding: 16px 16px 18px; }
   .type-name { font-size: 13px; font-weight: 700; margin: 0 0 12px; color: var(--ink); }
   .type-specs { display: flex; flex-direction: column; gap: 5px; }
@@ -171,7 +174,30 @@
     font-size: 12.5px; color: var(--ink); font-weight: 600;
     font-family: "SF Mono", ui-monospace, Menlo, monospace;
   }
+  .ref-cls-block { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+  .ref-hint { font-size: 10.5px; font-weight: 400; color: var(--muted); line-height: 1.3; }
+  .ref-item-hint { align-items: flex-start; }
   .ref-item .ref-val { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ref-item-stack { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .ref-item-stack .ref-cls { white-space: nowrap; }
+  .ref-item-stack .ref-val-wrap { width: 100%; }
+  .ref-note {
+    border-radius: 6px; padding: 10px 12px; margin-bottom: 6px;
+    border: 1px solid rgba(0, 52, 113, 0.12);
+  }
+  .ref-note-preferred { background: var(--primary-ice); }
+  .ref-note-eventual { background: var(--green-pale); }
+  .ref-note-row {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  }
+  .ref-note .ref-cls {
+    font-size: 12.5px; color: var(--primary-navy); font-weight: 600;
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+  }
+  .ref-note .ref-val { font-size: 12.5px; color: var(--primary-navy); font-weight: 600; }
+  .ref-note p {
+    margin: 6px 0 0; font-size: 12px; line-height: 1.45; color: var(--ink-muted);
+  }
   .ref-swatch { width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(0,0,0,.1); flex-shrink: 0; }
   .ref-val-wrap { display: flex; align-items: center; gap: 8px; }
   .spec-pill .lbl { font-size: 11px; color: #9aa0a8; }
@@ -180,12 +206,122 @@
     font-family: "SF Mono", ui-monospace, Menlo, monospace;
   }
   .type-note { color: #9aa0a8; font-size: 12px; margin-top: 14px; }
+
+  /* ---- SECTION SAMPLES (hero + following section) ---- */
+  .sample-card { padding: 32px 0 32px; overflow: hidden; }
+  .sample-card .card-head { padding: 0 32px; }
+  .sample-code { padding: 8px 32px 12px; }
+  .sample-code .code-head { margin-bottom: 12px; }
+  .sample-code-label {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; margin: 0; color: var(--ink);
+  }
+  .sample-code pre { max-height: 420px; }
+  .sample-label {
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin: 0; padding: 18px 32px 10px;
+  }
+  #sample-next { padding-top: 48px; }
+  .sample-hero, .sample-next, .sample-hero *, .sample-next * {
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  }
+  .sample-hero {
+    background: linear-gradient(#fff, #f5f4f7);
+    padding: 48px 0 64px;
+  }
+  .sample-next { background: #fff; padding: 48px 0; }
+  .sample-wrap {
+    max-width: 1400px; margin: 0 auto; padding: 0 32px;
+  }
+  .sample-hero-grid {
+    display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center;
+  }
+  .sample-hero-copy { display: flex; flex-direction: column; gap: 20px; }
+  .sample-hero h1 {
+    margin: 0; color: #003471; font-weight: 200;
+    font-size: 36px; line-height: 1.1; letter-spacing: -0.025em;
+  }
+  .sample-hero p {
+    margin: 0; color: #5c6a82; font-size: 18px; font-weight: 400; line-height: 1.625;
+  }
+  .sample-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .sample-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 12px 64px; border: 0; border-radius: 0;
+    font-size: 14px; font-weight: 500; line-height: 20px; text-decoration: none;
+    background: #003471; color: #fff;
+  }
+  .sample-btn-ghost {
+    background: transparent; color: #003471; border: 1px solid #003471;
+  }
+  .sample-hero-media {
+    width: 100%; aspect-ratio: 580 / 326; border-radius: 4px;
+    background: linear-gradient(135deg, #d9e9f7, #e8f3fb 55%, #f5f4f7);
+  }
+  .sample-next-stack { display: flex; flex-direction: column; gap: 28px; }
+  .sample-next-grid {
+    display: grid; grid-template-columns: 1fr; gap: 28px;
+  }
+  .sample-next h2 {
+    margin: 0; color: #003471; font-weight: 200;
+    font-size: 30px; line-height: 1.25; letter-spacing: -1px;
+  }
+  .sample-next-copy p {
+    margin: 0; color: #5c6a82; font-size: 16px; font-weight: 400; line-height: 24px;
+  }
+  .sample-next-copy p + p { margin-top: 20px; }
+  .sample-lead {
+    margin: 0; max-width: 65ch; padding-top: 20px;
+    color: #5c6a82; font-size: 21px; font-weight: 300; line-height: 31.5px;
+  }
+  .sample-lead strong { font-weight: 600; color: #003471; }
+  .sample-steps {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: 1fr; gap: 12px;
+    counter-reset: sample-step;
+  }
+  .sample-steps li {
+    counter-increment: sample-step;
+    display: flex; flex-direction: column; gap: 8px;
+    background: #f5f7fb; border: 1px solid #d7e0ec; border-radius: 4px;
+    padding: 22px;
+  }
+  .sample-steps li::before {
+    content: counter(sample-step);
+    display: grid; place-items: center;
+    width: 28px; height: 28px; margin-bottom: 8px;
+    border-radius: 9999px; background: #003471; color: #fff;
+    font-size: 13px; font-weight: 600;
+  }
+  .sample-steps h3 {
+    margin: 0; color: #003471; font-size: 30px; font-weight: 300; line-height: 1.25;
+  }
+  .sample-step-sub {
+    margin: 0; color: #003471; font-size: 15px; font-weight: 400; line-height: 22.5px;
+  }
+  .sample-step-body {
+    margin: 14px 0 0; padding-top: 14px;
+    border-top: 1px solid #d7e0ec;
+    color: #5c6a82; font-size: 15px; font-weight: 400; line-height: 22.5px;
+  }
+  @media (min-width: 768px) {
+    .sample-hero h1 { font-size: 66px; line-height: 1.1; letter-spacing: -0.025em; }
+    .sample-next { padding: 96px 0; }
+    .sample-next h2 { font-size: 36px; line-height: 40px; letter-spacing: -1.5px; }
+  }
+  @media (min-width: 1024px) {
+    .sample-hero-grid { grid-template-columns: 1.1fr 0.9fr; gap: 48px; }
+    .sample-next-grid { grid-template-columns: 1fr 1fr; }
+    .sample-next h2 { font-size: 60px; line-height: 60px; letter-spacing: -1.5px; }
+    .sample-steps { grid-template-columns: repeat(4, 1fr); }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="page-head">
-    <p class="eyebrow">Brand Style Guide</p>
+    <p class="eyebrow">ASEAGLOBAL Brand Style Guide</p>
     <h1>Color &amp; Typography</h1>
     <p>Click any swatch, wheel segment, or spec to copy its value. The full CSS token block is at the bottom.</p>
   </div>
@@ -194,7 +330,7 @@
     <div class="card-head">
       <div>
         <p class="section-label">Color Palette</p>
-        <p class="section-sub">Primary and secondary brand colors with HEX, RGB, and CMYK values.</p>
+        <p class="section-sub">Primary, secondary, and body text colors with HEX, RGB, and CMYK values.</p>
       </div>
     </div>
     <div class="top">
@@ -208,6 +344,10 @@
           <p class="group-label">Secondary</p>
           <div class="grid" id="grid-secondary"></div>
         </div>
+        <div>
+          <p class="group-label">Body text</p>
+          <div class="grid" id="grid-text"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -215,12 +355,88 @@
   <div class="card">
     <div class="card-head">
       <div>
-        <p class="section-label">Type Scale</p>
-        <p class="section-sub">Inter throughout. Headings use <code>font-extralight</code>; body uses <code>font-normal</code>. Click any spec to copy its Tailwind class.</p>
+        <p class="section-label">Type Scale & Spec</p>
+        <p class="section-sub">System sans throughout. H1 uses the hero title rules. H2 through H6 share the same title size and specification. Body uses <code>font-normal</code>. Click any spec to copy its Tailwind class.</p>
       </div>
     </div>
     <div class="type-grid" id="type-headings"></div>
     <div class="type-grid" id="type-body" style="margin-top:20px"></div>
+  </div>
+
+  <div class="card sample-card">
+    <div class="card-head">
+      <div>
+        <p class="section-label">Section Samples</p>
+        <p class="section-sub">Visual recreations of the live hero and the sections below it. Titles, subtitles, and body copy are Lorem Ipsum. The code blocks show the matching Next.js and Tailwind markup.</p>
+      </div>
+    </div>
+
+    <p class="sample-label">Hero</p>
+    <section class="sample-hero">
+      <div class="sample-wrap sample-hero-grid">
+        <div class="sample-hero-copy">
+          <h1>Lorem ipsum dolor sit amet</h1>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          <div class="sample-actions">
+            <a class="sample-btn" href="#sample-next">Lorem ipsum</a>
+            <a class="sample-btn sample-btn-ghost" href="#sample-next">Dolor sit amet</a>
+          </div>
+        </div>
+        <div class="sample-hero-media" role="img" aria-label="Placeholder image"></div>
+      </div>
+    </section>
+
+    <div class="sample-code">
+      <div class="code-head">
+        <p class="sample-code-label">Code</p>
+        <button class="copy-all" type="button" data-copy="hero-code">Copy</button>
+      </div>
+      <pre id="hero-code"></pre>
+    </div>
+
+    <p class="sample-label" id="sample-next">Sections below the hero</p>
+    <section class="sample-next">
+      <div class="sample-wrap sample-next-stack">
+        <div class="sample-next-grid">
+          <h2>Lorem ipsum dolor sit amet</h2>
+          <div class="sample-next-copy">
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          </div>
+        </div>
+        <p class="sample-lead"><strong>Duis aute irure dolor.</strong> Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        <ol class="sample-steps">
+          <li>
+            <h3>Lorem</h3>
+            <p class="sample-step-sub">Ipsum dolor.</p>
+            <p class="sample-step-body">Sit amet consectetur adipiscing elit.</p>
+          </li>
+          <li>
+            <h3>Ipsum</h3>
+            <p class="sample-step-sub">Dolor sit.</p>
+            <p class="sample-step-body">Sed do eiusmod tempor incididunt.</p>
+          </li>
+          <li>
+            <h3>Dolor</h3>
+            <p class="sample-step-sub">Amet elit.</p>
+            <p class="sample-step-body">Ut labore et dolore magna aliqua.</p>
+          </li>
+          <li>
+            <h3>Sit amet</h3>
+            <p class="sample-step-sub">Consectetur.</p>
+            <p class="sample-step-body">Quis nostrud exercitation ullamco.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="sample-code">
+      <div class="code-head">
+        <p class="sample-code-label">Code</p>
+        <button class="copy-all" type="button" data-copy="next-code">Copy</button>
+      </div>
+      <pre id="next-code"></pre>
+    </div>
   </div>
 
   <div class="card">
@@ -265,6 +481,9 @@ const SECONDARY = [
   { key:'gray-pale',   name:'Gray Pale',   hex:'DDE7F2', rgb:'221, 231, 242',cmyk:'12, 4, 1, 0' },
   { key:'gray-ice',    name:'Gray Ice',    hex:'E8F3FB', rgb:'232, 243, 251',cmyk:'8, 1, 0, 0' },
 ];
+const TEXT = [
+  { key:'ink-muted', name:'Ink Muted', hex:'5C6A82', rgb:'92, 106, 130', cmyk:'29, 18, 0, 49', cls:'text-inkMuted' },
+];
 
 /* ---- copy helper ---- */
 function copy(text) {
@@ -286,6 +505,7 @@ function buildGrid(el, data) {
       </div>
       <div class="name">${c.name}</div>
       <div class="meta">
+        ${c.cls ? `<span class="cls">${c.cls}</span><br>` : ''}
         <span class="hex">HEX #${c.hex}</span><br>
         RGB ${c.rgb}<br>
         CMYK ${c.cmyk}
@@ -301,6 +521,7 @@ function buildGrid(el, data) {
 }
 buildGrid(document.getElementById('grid-primary'), PRIMARY);
 buildGrid(document.getElementById('grid-secondary'), SECONDARY);
+buildGrid(document.getElementById('grid-text'), TEXT);
 
 /* ---- color wheel (concentric arcs) ---- */
 /* Each segment = outer (deep) / mid (base) / inner (pale) trio, clockwise from top. */
@@ -354,6 +575,8 @@ function cssLines() {
     ...PRIMARY.map(line),
     '  <span class="tok-cmt">/* Secondary */</span>',
     ...SECONDARY.map(line),
+    '  <span class="tok-cmt">/* Text */</span>',
+    ...TEXT.map(line),
     '}'
   ].join('\n');
   const plain = [
@@ -362,6 +585,8 @@ function cssLines() {
     ...PRIMARY.map(raw),
     '  /* Secondary */',
     ...SECONDARY.map(raw),
+    '  /* Text */',
+    ...TEXT.map(raw),
     '}'
   ].join('\n');
   return { html, plain };
@@ -374,66 +599,153 @@ document.getElementById('copyAll').addEventListener('click', (e) => {
   setTimeout(()=>e.target.textContent = 'Copy all', 1200);
 });
 
+const SAMPLE_CODE = {
+  'hero-code': `<section className="bg-gradient-to-b from-white to-[#f5f4f7] pb-16 pt-12">
+  <div className="container grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 [&>*]:min-w-0">
+    <div className="flex flex-col gap-5">
+      <h1 className="m-0 text-4xl font-extralight leading-[1.1] tracking-tight text-primaryNavy md:text-[66px]">
+        Lorem ipsum dolor sit amet
+      </h1>
+      <p className="m-0 text-lg font-normal leading-relaxed text-inkMuted">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+      </p>
+      <div className="flex flex-wrap gap-3">
+        <a className="inline-flex items-center justify-center rounded-none bg-[#003471] px-16 py-3 text-sm font-medium text-white" href="#sections-below-hero">
+          Lorem ipsum
+        </a>
+        <a className="inline-flex items-center justify-center rounded-none border border-[#003471] bg-transparent px-16 py-3 text-sm font-medium text-[#003471]" href="#sections-below-hero">
+          Dolor sit amet
+        </a>
+      </div>
+    </div>
+    <img
+      className="h-auto w-full rounded"
+      src="/hero.jpg"
+      alt="Placeholder image"
+    />
+  </div>
+</section>`,
+  'next-code': `<section className="bg-white py-12 md:py-24">
+  <div className="container flex flex-col gap-7">
+    <div className="grid grid-cols-1 gap-7 text-left lg:grid-cols-2 [&>*]:min-w-0">
+      <h2 className="m-0 text-3xl font-extralight leading-tight tracking-[-1px] text-primaryNavy md:text-4xl md:leading-10 md:tracking-[-1.5px] lg:text-6xl lg:leading-none">
+        Lorem ipsum dolor sit amet
+      </h2>
+      <div className="space-y-5 text-left text-inkMuted">
+        <p className="m-0 text-base font-normal leading-6 text-inkMuted">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+        <p className="m-0 text-base font-normal leading-6 text-inkMuted">
+          Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+        </p>
+      </div>
+    </div>
+    <p className="max-w-[65ch] pt-5 text-[21px] font-light text-inkMuted">
+      <strong className="font-semibold text-primaryNavy">Duis aute irure dolor.</strong> Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+    </p>
+    <ol className="m-0 grid list-none grid-cols-1 gap-3 p-0 lg:grid-cols-4">
+      <li className="flex flex-col gap-2 rounded border border-[#d7e0ec] bg-[#f5f7fb] p-[22px]">
+        <h3 className="m-0 text-[30px] font-light leading-tight text-primaryNavy">Lorem</h3>
+        <p className="m-0 text-[15px] font-normal leading-normal text-primaryNavy">Ipsum dolor.</p>
+        <p className="mt-[14px] border-t border-[#d7e0ec] pt-[14px] text-[15px] font-normal leading-normal text-inkMuted">Sit amet consectetur adipiscing elit.</p>
+      </li>
+      <li className="flex flex-col gap-2 rounded border border-[#d7e0ec] bg-[#f5f7fb] p-[22px]">
+        <h3 className="m-0 text-[30px] font-light leading-tight text-primaryNavy">Ipsum</h3>
+        <p className="m-0 text-[15px] font-normal leading-normal text-primaryNavy">Dolor sit.</p>
+        <p className="mt-[14px] border-t border-[#d7e0ec] pt-[14px] text-[15px] font-normal leading-normal text-inkMuted">Sed do eiusmod tempor incididunt.</p>
+      </li>
+      <li className="flex flex-col gap-2 rounded border border-[#d7e0ec] bg-[#f5f7fb] p-[22px]">
+        <h3 className="m-0 text-[30px] font-light leading-tight text-primaryNavy">Dolor</h3>
+        <p className="m-0 text-[15px] font-normal leading-normal text-primaryNavy">Amet elit.</p>
+        <p className="mt-[14px] border-t border-[#d7e0ec] pt-[14px] text-[15px] font-normal leading-normal text-inkMuted">Ut labore et dolore magna aliqua.</p>
+      </li>
+      <li className="flex flex-col gap-2 rounded border border-[#d7e0ec] bg-[#f5f7fb] p-[22px]">
+        <h3 className="m-0 text-[30px] font-light leading-tight text-primaryNavy">Sit amet</h3>
+        <p className="m-0 text-[15px] font-normal leading-normal text-primaryNavy">Consectetur.</p>
+        <p className="mt-[14px] border-t border-[#d7e0ec] pt-[14px] text-[15px] font-normal leading-normal text-inkMuted">Quis nostrud exercitation ullamco.</p>
+      </li>
+    </ol>
+  </div>
+</section>`,
+};
+
+Object.entries(SAMPLE_CODE).forEach(([id, source]) => {
+  const pre = document.getElementById(id);
+  pre.textContent = source;
+});
+document.querySelectorAll('[data-copy]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    copy(SAMPLE_CODE[btn.dataset.copy]);
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.textContent = 'Copy'; }, 1200);
+  });
+});
+
 /* ---- TYPOGRAPHY ---- */
 /* Each spec value is an array of {label, cls} pills that copy their Tailwind class on click.
    `render` holds the actual CSS used to draw the live sample. */
+const TITLE_SPECS = [
+  { label:'Wrap',            cls:'whitespace-pre-line' },
+  { label:'Size (mobile)',   cls:'text-4xl' },
+  { label:'Size (≥768px)',   cls:'md:text-4xl' },
+  { label:'Size (≥1024px)',  cls:'lg:text-6xl' },
+  { label:'Size (≥1280px)',  cls:'xl:text-6xl' },
+  { label:'Weight',          cls:'font-extralight' },
+  { label:'Line',            cls:'leading-[1.03]' },
+  { label:'Track mobile',    cls:'tracking-[-1px]' },
+  { label:'Track ≥768px',    cls:'md:tracking-[-1.5px]' },
+  { label:'Color',           cls:'text-primaryNavy' },
+];
 const HEADINGS = [
   {
     name:'H1',
-    render:{ size:'60px', line:'0.92', spacing:'-0.04em', weight:200 },
+    render:{ size:'66px', line:'1.03', spacing:'-1.5px', weight:200, color:'#003471' },
     specs:[
-      { label:'Size (mobile)',  cls:'text-4xl' },
-      { label:'Size (desktop)', cls:'md:text-6xl' },
-      { label:'Line (mobile)',  cls:'leading-[0.95]' },
-      { label:'Line (desktop)', cls:'md:leading-[0.92]' },
-      { label:'Tracking',       cls:'tracking-[-.04em]' },
-      { label:'Weight',         cls:'font-extralight' },
+      { label:'Wrap',            cls:'whitespace-pre-line' },
+      { label:'Size (mobile)',   cls:'text-4xl' },
+      { label:'Weight',          cls:'font-extralight' },
+      { label:'Size (≥768px)',   cls:'md:text-[66px]' },
+      { label:'Line',            cls:'leading-[1.03]' },
+      { label:'Track mobile',    cls:'tracking-[-1px]' },
+      { label:'Track ≥768px',    cls:'md:tracking-[-1.5px]' },
+      { label:'Color',           cls:'text-primaryNavy' },
     ],
   },
-  {
-    name:'H2',
-    render:{ size:'60px', line:'2rem', spacing:'-0.04em', weight:200 },
-    specs:[
-      { label:'Size (mobile)',  cls:'text-3xl' },
-      { label:'Size (desktop)', cls:'md:text-6xl' },
-      { label:'Line',           cls:'leading-8' },
-      { label:'Tracking',       cls:'tracking-[-.04em]' },
-      { label:'Weight',         cls:'font-extralight' },
-    ],
-  },
-  {
-    name:'H3',
-    render:{ size:'20px', line:'1.4', spacing:'normal', weight:600 },
-    specs:[
-      { label:'Size',   cls:'text-xl' },
-      { label:'Weight', cls:'font-semibold' },
-    ],
-  },
+  { name:'H2', render:{ size:'60px', line:'1.03', spacing:'-1.5px', weight:200, color:'#003471' }, specs:TITLE_SPECS },
+  { name:'H3', render:{ size:'60px', line:'1.03', spacing:'-1.5px', weight:200, color:'#003471' }, specs:TITLE_SPECS },
+  { name:'H4', render:{ size:'60px', line:'1.03', spacing:'-1.5px', weight:200, color:'#003471' }, specs:TITLE_SPECS },
+  { name:'H5', render:{ size:'60px', line:'1.03', spacing:'-1.5px', weight:200, color:'#003471' }, specs:TITLE_SPECS },
+  { name:'H6', render:{ size:'60px', line:'1.03', spacing:'-1.5px', weight:200, color:'#003471' }, specs:TITLE_SPECS },
 ];
 const BODY = [
   {
     name:'Body LG',
-    render:{ size:'18px', line:'1.6', color:'#5c6a82', weight:400 },
+    render:{ size:'18px', line:'1.625', color:'#5c6a82', weight:400 },
     specs:[
-      { label:'Size (mobile)',  cls:'text-base' },
-      { label:'Size (desktop)', cls:'md:text-lg' },
-      { label:'Color',          cls:'text-[#5c6a82]' },
+      { label:'Size',   cls:'text-lg' },
+      { label:'Line',   cls:'leading-relaxed' },
+      { label:'Weight', cls:'font-normal' },
+      { label:'Color',  cls:'text-inkMuted' },
     ],
   },
   {
     name:'Body MD',
-    render:{ size:'16px', line:'1.6', color:'#5c6a82', weight:400 },
+    render:{ size:'16px', line:'1.5', color:'#5c6a82', weight:400 },
     specs:[
-      { label:'Size',  cls:'text-base' },
-      { label:'Color', cls:'text-[#5c6a82]' },
+      { label:'Size',   cls:'text-base' },
+      { label:'Line',   cls:'leading-6' },
+      { label:'Weight', cls:'font-normal' },
+      { label:'Color',  cls:'text-inkMuted' },
     ],
   },
   {
     name:'Body SM',
-    render:{ size:'13px', line:'1.6', color:'#5c6a82', weight:400 },
+    render:{ size:'15px', line:'1.5', color:'#5c6a82', weight:400 },
     specs:[
-      { label:'Size',  cls:'text-[13px]' },
-      { label:'Color', cls:'text-[#5c6a82]' },
+      { label:'Size',   cls:'text-[15px]' },
+      { label:'Line',   cls:'leading-normal' },
+      { label:'Weight', cls:'font-normal' },
+      { label:'Color',  cls:'text-inkMuted' },
     ],
   },
 ];
@@ -493,30 +805,46 @@ BODY.forEach(t => bWrap.appendChild(typeRow(t)));
 /* ---- TAILWIND CLASS REFERENCE ---- */
 /* Only the classes actually used in the type scale above, grouped with plain values. */
 const REFERENCE = [
+  { group:'Font Family', items:[
+    { cls:'font-sans', label:'font-sans (current)', val:'ui-sans-serif, system-ui, sans-serif' },
+    { note:true, tone:'ref-note-preferred', cls:'font-sans (preferred)', val:'Inter',
+      face:'"Inter", sans-serif',
+      text:'Inter is the preferred webfont.' },
+    { note:true, tone:'ref-note-eventual', cls:'font-sans (eventual)', val:'Graphik',
+      face:'Graphik, ui-sans-serif, sans-serif',
+      text:'Graphik is the eventual webfont, once the team purchases it for web use and the rights to use it.' },
+  ]},
   { group:'Font Size', items:[
-    { cls:'text-3xl',     val:'30px · 1.875rem' },
-    { cls:'text-4xl',     val:'36px · 2.25rem' },
-    { cls:'md:text-6xl',  val:'60px · 3.75rem (≥768px)' },
-    { cls:'text-xl',      val:'20px · 1.25rem' },
-    { cls:'text-lg',      val:'18px · 1.125rem' },
-    { cls:'md:text-lg',   val:'18px · 1.125rem (≥768px)' },
-    { cls:'text-base',    val:'16px · 1rem' },
-    { cls:'text-[13px]',  val:'13px (arbitrary)' },
+    { cls:'text-4xl',         val:'36px · 2.25rem' },
+    { cls:'md:text-4xl',      val:'36px · 2.25rem (≥768px)' },
+    { cls:'md:text-[66px]',   val:'66px (≥768px)', hint:'(Hero Banner Only)' },
+    { cls:'lg:text-6xl',      val:'60px · 3.75rem (≥1024px)' },
+    { cls:'xl:text-6xl',      val:'60px · 3.75rem (≥1280px)' },
+    { cls:'text-lg',          val:'18px · 1.125rem' },
+    { cls:'text-base',        val:'16px · 1rem' },
+    { cls:'text-[15px]',      val:'15px (arbitrary)' },
   ]},
   { group:'Line Height', items:[
-    { cls:'leading-8',        val:'32px · 2rem' },
-    { cls:'leading-[0.95]',   val:'0.95 (unitless)' },
-    { cls:'md:leading-[0.92]',val:'0.92 (unitless, ≥768px)' },
+    { cls:'leading-[1.03]',   val:'1.03 (unitless)' },
+    { cls:'leading-relaxed',  val:'1.625 (unitless)' },
+    { cls:'leading-normal',   val:'1.5 (unitless)' },
+    { cls:'leading-6',        val:'24px · 1.5rem' },
   ]},
   { group:'Letter Spacing', items:[
-    { cls:'tracking-[-.04em]', val:'-0.04em' },
+    { cls:'tracking-[-1px]',        val:'-1px' },
+    { cls:'md:tracking-[-1.5px]',   val:'-1.5px (≥768px)' },
   ]},
   { group:'Font Weight', items:[
-    { cls:'font-extralight', val:'200' },
-    { cls:'font-semibold',   val:'600' },
+    { cls:'font-extralight',  val:'200' },
+    { cls:'font-normal',      val:'400' },
+  ]},
+  { group:'Whitespace', items:[
+    { cls:'whitespace-pre-line', val:'preserve line breaks' },
   ]},
   { group:'Color', items:[
-    { cls:'text-[#5c6a82]', val:'#5C6A82', color:'#5c6a82' },
+    { cls:'text-primaryNavy', val:'#003471', color:'#003471' },
+    { cls:'text-inkMuted',    val:'#5C6A82', color:'#5c6a82' },
+    { cls:'text-white',       val:'#FFFFFF', color:'#ffffff' },
   ]},
 ];
 
@@ -528,10 +856,33 @@ REFERENCE.forEach(g => {
   h.textContent = g.group;
   col.appendChild(h);
   g.items.forEach(it => {
+    if (it.note) {
+      const note = document.createElement('div');
+      note.className = 'ref-note ' + it.tone;
+      const val = document.createElement('span');
+      val.className = 'ref-val';
+      val.textContent = it.val;
+      if (it.face) val.style.fontFamily = it.face;
+      const row = document.createElement('div');
+      row.className = 'ref-note-row';
+      const cls = document.createElement('span');
+      cls.className = 'ref-cls';
+      cls.textContent = it.cls;
+      row.appendChild(cls);
+      row.appendChild(val);
+      const text = document.createElement('p');
+      text.textContent = it.text;
+      note.appendChild(row);
+      note.appendChild(text);
+      col.appendChild(note);
+      return;
+    }
     const btn = document.createElement('button');
-    btn.className = 'ref-item';
+    btn.className = it.label ? 'ref-item ref-item-stack' : 'ref-item';
+    if (it.hint) btn.classList.add('ref-item-hint');
     const swatch = it.color ? `<span class="ref-swatch" style="background:${it.color}"></span>` : '';
-    btn.innerHTML = `<span class="ref-cls">${it.cls}</span>`
+    const hint = it.hint ? `<span class="ref-hint">${it.hint}</span>` : '';
+    btn.innerHTML = `<span class="ref-cls-block"><span class="ref-cls">${it.label || it.cls}</span>${hint}</span>`
       + `<span class="ref-val-wrap">${swatch}<span class="ref-val">${it.val}</span></span>`;
     btn.addEventListener('click', () => {
       copy(it.cls);
