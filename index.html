@@ -180,6 +180,108 @@
     font-family: "SF Mono", ui-monospace, Menlo, monospace;
   }
   .type-note { color: #9aa0a8; font-size: 12px; margin-top: 14px; }
+
+  /* ---- SECTION SAMPLES (hero + following section) ---- */
+  .sample-card { padding: 32px 0 0; overflow: hidden; }
+  .sample-card .card-head { padding: 0 32px; }
+  .sample-label {
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin: 0; padding: 18px 32px 10px;
+  }
+  .sample-hero, .sample-next, .sample-hero *, .sample-next * {
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  }
+  .sample-hero {
+    background: linear-gradient(#fff, #f5f4f7);
+    padding: 48px 0 64px;
+  }
+  .sample-next { background: #fff; padding: 48px 0; }
+  .sample-wrap {
+    max-width: 1400px; margin: 0 auto; padding: 0 32px;
+  }
+  .sample-hero-grid {
+    display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center;
+  }
+  .sample-hero-copy { display: flex; flex-direction: column; gap: 20px; }
+  .sample-hero h1 {
+    margin: 0; color: #003471; font-weight: 200;
+    font-size: 36px; line-height: 1.1; letter-spacing: -0.025em;
+  }
+  .sample-hero p {
+    margin: 0; color: #5c6a82; font-size: 18px; font-weight: 400; line-height: 1.625;
+  }
+  .sample-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .sample-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 12px 64px; border: 0; border-radius: 0;
+    font-size: 14px; font-weight: 500; line-height: 20px; text-decoration: none;
+    background: #003471; color: #fff;
+  }
+  .sample-btn-ghost {
+    background: transparent; color: #003471; border: 1px solid #003471;
+  }
+  .sample-hero-media {
+    width: 100%; aspect-ratio: 580 / 326; border-radius: 4px;
+    background: linear-gradient(135deg, #d9e9f7, #e8f3fb 55%, #f5f4f7);
+  }
+  .sample-next-stack { display: flex; flex-direction: column; gap: 28px; }
+  .sample-next-grid {
+    display: grid; grid-template-columns: 1fr; gap: 28px;
+  }
+  .sample-next h2 {
+    margin: 0; color: #003471; font-weight: 200;
+    font-size: 30px; line-height: 1.25; letter-spacing: -1px;
+  }
+  .sample-next-copy p {
+    margin: 0; color: #5c6a82; font-size: 16px; font-weight: 400; line-height: 24px;
+  }
+  .sample-next-copy p + p { margin-top: 20px; }
+  .sample-lead {
+    margin: 0; max-width: 65ch; padding-top: 20px;
+    color: #5c6a82; font-size: 21px; font-weight: 300; line-height: 31.5px;
+  }
+  .sample-lead strong { font-weight: 600; color: #003471; }
+  .sample-steps {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: 1fr; gap: 12px;
+    counter-reset: sample-step;
+  }
+  .sample-steps li {
+    counter-increment: sample-step;
+    display: flex; flex-direction: column; gap: 8px;
+    background: #f5f7fb; border: 1px solid #d7e0ec; border-radius: 4px;
+    padding: 22px;
+  }
+  .sample-steps li::before {
+    content: counter(sample-step);
+    display: grid; place-items: center;
+    width: 28px; height: 28px; margin-bottom: 8px;
+    border-radius: 9999px; background: #003471; color: #fff;
+    font-size: 13px; font-weight: 600;
+  }
+  .sample-steps h3 {
+    margin: 0; color: #003471; font-size: 30px; font-weight: 300; line-height: 1.25;
+  }
+  .sample-step-sub {
+    margin: 0; color: #003471; font-size: 15px; font-weight: 400; line-height: 22.5px;
+  }
+  .sample-step-body {
+    margin: 14px 0 0; padding-top: 14px;
+    border-top: 1px solid #d7e0ec;
+    color: #5c6a82; font-size: 15px; font-weight: 400; line-height: 22.5px;
+  }
+  @media (min-width: 768px) {
+    .sample-hero h1 { font-size: 66px; line-height: 1.1; letter-spacing: -0.025em; }
+    .sample-next { padding: 96px 0; }
+    .sample-next h2 { font-size: 36px; line-height: 40px; letter-spacing: -1.5px; }
+  }
+  @media (min-width: 1024px) {
+    .sample-hero-grid { grid-template-columns: 1.1fr 0.9fr; gap: 48px; }
+    .sample-next-grid { grid-template-columns: 1fr 1fr; }
+    .sample-next h2 { font-size: 60px; line-height: 60px; letter-spacing: -1.5px; }
+    .sample-steps { grid-template-columns: repeat(4, 1fr); }
+  }
 </style>
 </head>
 <body>
@@ -221,6 +323,66 @@
     </div>
     <div class="type-grid" id="type-headings"></div>
     <div class="type-grid" id="type-body" style="margin-top:20px"></div>
+  </div>
+
+  <div class="card sample-card">
+    <div class="card-head">
+      <div>
+        <p class="section-label">Section Samples</p>
+        <p class="section-sub">Visual recreations of the live hero and the section below it. Titles, subtitles, and body copy are Lorem Ipsum.</p>
+      </div>
+    </div>
+
+    <p class="sample-label">Hero</p>
+    <section class="sample-hero">
+      <div class="sample-wrap sample-hero-grid">
+        <div class="sample-hero-copy">
+          <h1>Lorem ipsum dolor sit amet</h1>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          <div class="sample-actions">
+            <a class="sample-btn" href="#sample-next">Lorem ipsum</a>
+            <a class="sample-btn sample-btn-ghost" href="#sample-next">Dolor sit amet</a>
+          </div>
+        </div>
+        <div class="sample-hero-media" role="img" aria-label="Placeholder image"></div>
+      </div>
+    </section>
+
+    <p class="sample-label" id="sample-next">Section below hero</p>
+    <section class="sample-next">
+      <div class="sample-wrap sample-next-stack">
+        <div class="sample-next-grid">
+          <h2>Lorem ipsum dolor sit amet</h2>
+          <div class="sample-next-copy">
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          </div>
+        </div>
+        <p class="sample-lead"><strong>Duis aute irure dolor.</strong> Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        <ol class="sample-steps">
+          <li>
+            <h3>Lorem</h3>
+            <p class="sample-step-sub">Ipsum dolor.</p>
+            <p class="sample-step-body">Sit amet consectetur adipiscing elit.</p>
+          </li>
+          <li>
+            <h3>Ipsum</h3>
+            <p class="sample-step-sub">Dolor sit.</p>
+            <p class="sample-step-body">Sed do eiusmod tempor incididunt.</p>
+          </li>
+          <li>
+            <h3>Dolor</h3>
+            <p class="sample-step-sub">Amet elit.</p>
+            <p class="sample-step-body">Ut labore et dolore magna aliqua.</p>
+          </li>
+          <li>
+            <h3>Sit amet</h3>
+            <p class="sample-step-sub">Consectetur.</p>
+            <p class="sample-step-body">Quis nostrud exercitation ullamco.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
   </div>
 
   <div class="card">
