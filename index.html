@@ -332,7 +332,7 @@
     <div class="card-head">
       <div>
         <p class="section-label">Type Scale</p>
-        <p class="section-sub">System sans throughout. Section titles use <code>font-extralight</code>; body uses <code>font-normal</code>. Title-to-paragraph gap is 20px. Click any spec to copy its Tailwind class.</p>
+        <p class="section-sub">System sans throughout. H1 uses the hero title rules. H2 through H6 share the same title size and specification. Body uses <code>font-normal</code>. Click any spec to copy its Tailwind class.</p>
       </div>
     </div>
     <div class="type-grid" id="type-headings"></div>
@@ -660,64 +660,38 @@ document.querySelectorAll('[data-copy]').forEach(btn => {
 /* ---- TYPOGRAPHY ---- */
 /* Each spec value is an array of {label, cls} pills that copy their Tailwind class on click.
    `render` holds the actual CSS used to draw the live sample. */
+const TITLE_SPECS = [
+  { label:'Wrap',            cls:'whitespace-pre-line' },
+  { label:'Size (mobile)',   cls:'text-4xl' },
+  { label:'Size (≥768px)',   cls:'md:!text-4xl' },
+  { label:'Size (≥1024px)',  cls:'lg:!text-6xl' },
+  { label:'Size (≥1280px)',  cls:'xl:!text-6xl' },
+  { label:'Weight',          cls:'!font-extralight' },
+  { label:'Line',            cls:'leading-[1.03]' },
+  { label:'Track mobile',    cls:'tracking-[-1px]' },
+  { label:'Track ≥768px',    cls:'md:tracking-[-1.5px]' },
+  { label:'Color',           cls:'text-primaryNavy' },
+];
 const HEADINGS = [
   {
     name:'H1',
-    render:{ size:'66px', line:'1.1', spacing:'-0.025em', weight:200, color:'#003471' },
+    render:{ size:'66px', line:'1.03', spacing:'-1.5px', weight:200, color:'#003471' },
     specs:[
+      { label:'Wrap',            cls:'whitespace-pre-line' },
       { label:'Size (mobile)',   cls:'text-4xl' },
-      { label:'Size (≥768px)',   cls:'md:text-[66px]' },
-      { label:'Line',            cls:'leading-[1.1]' },
-      { label:'Tracking',        cls:'tracking-tight' },
-      { label:'Weight',          cls:'font-extralight' },
-      { label:'Color',           cls:'text-primaryNavy' },
-      { label:'Margin',          cls:'m-0' },
-      { label:'Gap to body',     cls:'gap-5' },
-    ],
-  },
-  {
-    name:'H2',
-    render:{ size:'60px', line:'1', spacing:'-1.5px', weight:200, color:'#003471' },
-    specs:[
-      { label:'Size (mobile)',   cls:'text-3xl' },
-      { label:'Size (≥768px)',   cls:'md:text-4xl' },
-      { label:'Size (≥1024px)',  cls:'lg:text-6xl' },
-      { label:'Line (mobile)',   cls:'leading-tight' },
-      { label:'Line (≥768px)',   cls:'md:leading-10' },
-      { label:'Line (≥1024px)',  cls:'lg:leading-none' },
+      { label:'Weight',          cls:'!font-extralight' },
+      { label:'Size (≥768px)',   cls:'md:!text-[66px]' },
+      { label:'Line',            cls:'leading-[1.03]' },
       { label:'Track mobile',    cls:'tracking-[-1px]' },
       { label:'Track ≥768px',    cls:'md:tracking-[-1.5px]' },
-      { label:'Weight',          cls:'font-extralight' },
       { label:'Color',           cls:'text-primaryNavy' },
-      { label:'Color (dark)',    cls:'text-white' },
-      { label:'Margin',          cls:'m-0' },
-      { label:'Gap to body',     cls:'mt-5' },
     ],
   },
-  {
-    name:'H3',
-    render:{ size:'21px', line:'1.25', spacing:'normal', weight:400, color:'#003471' },
-    specs:[
-      { label:'Size',    cls:'text-[21px]' },
-      { label:'Line',    cls:'leading-tight' },
-      { label:'Weight',  cls:'font-normal' },
-      { label:'Color',   cls:'text-primaryNavy' },
-      { label:'Margin',  cls:'m-0' },
-      { label:'Gap to body', cls:'mt-2' },
-    ],
-  },
-  {
-    name:'H3 Step',
-    render:{ size:'30px', line:'1.25', spacing:'normal', weight:300, color:'#003471' },
-    specs:[
-      { label:'Size',    cls:'text-[30px]' },
-      { label:'Line',    cls:'leading-tight' },
-      { label:'Weight',  cls:'font-light' },
-      { label:'Color',   cls:'text-primaryNavy' },
-      { label:'Margin',  cls:'m-0' },
-      { label:'Gap to body', cls:'mt-2' },
-    ],
-  },
+  { name:'H2', render:{ size:'60px', line:'1.03', spacing:'-1.5px', weight:200, color:'#003471' }, specs:TITLE_SPECS },
+  { name:'H3', render:{ size:'60px', line:'1.03', spacing:'-1.5px', weight:200, color:'#003471' }, specs:TITLE_SPECS },
+  { name:'H4', render:{ size:'60px', line:'1.03', spacing:'-1.5px', weight:200, color:'#003471' }, specs:TITLE_SPECS },
+  { name:'H5', render:{ size:'60px', line:'1.03', spacing:'-1.5px', weight:200, color:'#003471' }, specs:TITLE_SPECS },
+  { name:'H6', render:{ size:'60px', line:'1.03', spacing:'-1.5px', weight:200, color:'#003471' }, specs:TITLE_SPECS },
 ];
 const BODY = [
   {
@@ -811,47 +785,37 @@ const REFERENCE = [
     { cls:'font-sans', val:'ui-sans-serif, system-ui, sans-serif' },
   ]},
   { group:'Font Size', items:[
-    { cls:'text-3xl',        val:'30px · 1.875rem' },
-    { cls:'text-4xl',        val:'36px · 2.25rem' },
-    { cls:'md:text-4xl',    val:'36px · 2.25rem (≥768px)' },
-    { cls:'md:text-[66px]', val:'66px (≥768px)' },
-    { cls:'lg:text-6xl',    val:'60px · 3.75rem (≥1024px)' },
-    { cls:'text-[30px]',     val:'30px (arbitrary)' },
-    { cls:'text-[21px]',     val:'21px (arbitrary)' },
-    { cls:'text-lg',         val:'18px · 1.125rem' },
-    { cls:'text-base',       val:'16px · 1rem' },
-    { cls:'text-[15px]',     val:'15px (arbitrary)' },
+    { cls:'text-4xl',         val:'36px · 2.25rem' },
+    { cls:'md:!text-4xl',     val:'36px · 2.25rem (≥768px)' },
+    { cls:'md:!text-[66px]',  val:'66px (≥768px)' },
+    { cls:'lg:!text-6xl',     val:'60px · 3.75rem (≥1024px)' },
+    { cls:'xl:!text-6xl',     val:'60px · 3.75rem (≥1280px)' },
+    { cls:'text-lg',          val:'18px · 1.125rem' },
+    { cls:'text-base',        val:'16px · 1rem' },
+    { cls:'text-[15px]',      val:'15px (arbitrary)' },
   ]},
   { group:'Line Height', items:[
-    { cls:'leading-[1.1]',    val:'1.1 (unitless)' },
-    { cls:'leading-tight',    val:'1.25 (unitless)' },
-    { cls:'md:leading-10',    val:'40px · 2.5rem (≥768px)' },
-    { cls:'lg:leading-none',  val:'1 (unitless, ≥1024px)' },
+    { cls:'leading-[1.03]',   val:'1.03 (unitless)' },
     { cls:'leading-relaxed',  val:'1.625 (unitless)' },
     { cls:'leading-normal',   val:'1.5 (unitless)' },
     { cls:'leading-6',        val:'24px · 1.5rem' },
   ]},
   { group:'Letter Spacing', items:[
-    { cls:'tracking-tight',         val:'-0.025em' },
     { cls:'tracking-[-1px]',        val:'-1px' },
     { cls:'md:tracking-[-1.5px]',   val:'-1.5px (≥768px)' },
   ]},
   { group:'Font Weight', items:[
-    { cls:'font-extralight', val:'200' },
-    { cls:'font-light',      val:'300' },
-    { cls:'font-normal',     val:'400' },
+    { cls:'!font-extralight', val:'200' },
+    { cls:'font-normal',      val:'400' },
+  ]},
+  { group:'Whitespace', items:[
+    { cls:'whitespace-pre-line', val:'preserve line breaks' },
   ]},
   { group:'Color', items:[
     { cls:'text-primaryNavy', val:'#003471', color:'#003471' },
     { cls:'text-inkMuted',    val:'#5C6A82', color:'#5c6a82' },
     { cls:'text-[#5c6a82]',   val:'#5C6A82', color:'#5c6a82' },
     { cls:'text-white',       val:'#FFFFFF', color:'#ffffff' },
-  ]},
-  { group:'Spacing', items:[
-    { cls:'m-0',   val:'margin 0' },
-    { cls:'gap-5', val:'20px · 1.25rem' },
-    { cls:'mt-5',  val:'20px · 1.25rem' },
-    { cls:'mt-2',  val:'8px · 0.5rem' },
   ]},
 ];
 
