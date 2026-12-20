@@ -185,8 +185,15 @@
   .type-note { color: #9aa0a8; font-size: 12px; margin-top: 14px; }
 
   /* ---- SECTION SAMPLES (hero + following section) ---- */
-  .sample-card { padding: 32px 0 0; overflow: hidden; }
+  .sample-card { padding: 32px 0 32px; overflow: hidden; }
   .sample-card .card-head { padding: 0 32px; }
+  .sample-code { padding: 8px 32px 12px; }
+  .sample-code .code-head { margin-bottom: 12px; }
+  .sample-code-label {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; margin: 0; color: var(--ink);
+  }
+  .sample-code pre { max-height: 420px; }
   .sample-label {
     font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
     font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
@@ -336,7 +343,7 @@
     <div class="card-head">
       <div>
         <p class="section-label">Section Samples</p>
-        <p class="section-sub">Visual recreations of the live hero and the section below it. Titles, subtitles, and body copy are Lorem Ipsum.</p>
+        <p class="section-sub">Visual recreations of the live hero and the sections below it. Titles, subtitles, and body copy are Lorem Ipsum. The code blocks show the matching Next.js and Tailwind markup.</p>
       </div>
     </div>
 
@@ -354,6 +361,14 @@
         <div class="sample-hero-media" role="img" aria-label="Placeholder image"></div>
       </div>
     </section>
+
+    <div class="sample-code">
+      <div class="code-head">
+        <p class="sample-code-label">Code</p>
+        <button class="copy-all" type="button" data-copy="hero-code">Copy</button>
+      </div>
+      <pre id="hero-code"></pre>
+    </div>
 
     <p class="sample-label" id="sample-next">Sections below the hero</p>
     <section class="sample-next">
@@ -390,6 +405,14 @@
         </ol>
       </div>
     </section>
+
+    <div class="sample-code">
+      <div class="code-head">
+        <p class="sample-code-label">Code</p>
+        <button class="copy-all" type="button" data-copy="next-code">Copy</button>
+      </div>
+      <pre id="next-code"></pre>
+    </div>
   </div>
 
   <div class="card">
@@ -550,6 +573,88 @@ document.getElementById('copyAll').addEventListener('click', (e) => {
   copy(css.plain);
   e.target.textContent = 'Copied!';
   setTimeout(()=>e.target.textContent = 'Copy all', 1200);
+});
+
+const SAMPLE_CODE = {
+  'hero-code': `<section className="bg-gradient-to-b from-white to-[#f5f4f7] pb-16 pt-12">
+  <div className="container grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 [&>*]:min-w-0">
+    <div className="flex flex-col gap-5">
+      <h1 className="m-0 text-4xl font-extralight leading-[1.1] tracking-tight text-primaryNavy md:text-[66px]">
+        Lorem ipsum dolor sit amet
+      </h1>
+      <p className="m-0 text-lg font-normal leading-relaxed text-inkMuted">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+      </p>
+      <div className="flex flex-wrap gap-3">
+        <a className="inline-flex items-center justify-center rounded-none bg-[#003471] px-16 py-3 text-sm font-medium text-white" href="#sections-below-hero">
+          Lorem ipsum
+        </a>
+        <a className="inline-flex items-center justify-center rounded-none border border-[#003471] bg-transparent px-16 py-3 text-sm font-medium text-[#003471]" href="#sections-below-hero">
+          Dolor sit amet
+        </a>
+      </div>
+    </div>
+    <img
+      className="h-auto w-full rounded"
+      src="/hero.jpg"
+      alt="Placeholder image"
+    />
+  </div>
+</section>`,
+  'next-code': `<section className="bg-white py-12 md:py-24">
+  <div className="container flex flex-col gap-7">
+    <div className="grid grid-cols-1 gap-7 text-left lg:grid-cols-2 [&>*]:min-w-0">
+      <h2 className="m-0 text-3xl font-extralight leading-tight tracking-[-1px] text-primaryNavy md:text-4xl md:leading-10 md:tracking-[-1.5px] lg:text-6xl lg:leading-none">
+        Lorem ipsum dolor sit amet
+      </h2>
+      <div className="space-y-5 text-left text-inkMuted">
+        <p className="m-0 text-base font-normal leading-6 text-inkMuted">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+        <p className="m-0 text-base font-normal leading-6 text-inkMuted">
+          Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+        </p>
+      </div>
+    </div>
+    <p className="max-w-[65ch] pt-5 text-[21px] font-light text-inkMuted">
+      <strong className="font-semibold text-primaryNavy">Duis aute irure dolor.</strong> Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+    </p>
+    <ol className="m-0 grid list-none grid-cols-1 gap-3 p-0 lg:grid-cols-4">
+      <li className="flex flex-col gap-2 rounded border border-[#d7e0ec] bg-[#f5f7fb] p-[22px]">
+        <h3 className="m-0 text-[30px] font-light leading-tight text-primaryNavy">Lorem</h3>
+        <p className="m-0 text-[15px] font-normal leading-normal text-primaryNavy">Ipsum dolor.</p>
+        <p className="mt-[14px] border-t border-[#d7e0ec] pt-[14px] text-[15px] font-normal leading-normal text-inkMuted">Sit amet consectetur adipiscing elit.</p>
+      </li>
+      <li className="flex flex-col gap-2 rounded border border-[#d7e0ec] bg-[#f5f7fb] p-[22px]">
+        <h3 className="m-0 text-[30px] font-light leading-tight text-primaryNavy">Ipsum</h3>
+        <p className="m-0 text-[15px] font-normal leading-normal text-primaryNavy">Dolor sit.</p>
+        <p className="mt-[14px] border-t border-[#d7e0ec] pt-[14px] text-[15px] font-normal leading-normal text-inkMuted">Sed do eiusmod tempor incididunt.</p>
+      </li>
+      <li className="flex flex-col gap-2 rounded border border-[#d7e0ec] bg-[#f5f7fb] p-[22px]">
+        <h3 className="m-0 text-[30px] font-light leading-tight text-primaryNavy">Dolor</h3>
+        <p className="m-0 text-[15px] font-normal leading-normal text-primaryNavy">Amet elit.</p>
+        <p className="mt-[14px] border-t border-[#d7e0ec] pt-[14px] text-[15px] font-normal leading-normal text-inkMuted">Ut labore et dolore magna aliqua.</p>
+      </li>
+      <li className="flex flex-col gap-2 rounded border border-[#d7e0ec] bg-[#f5f7fb] p-[22px]">
+        <h3 className="m-0 text-[30px] font-light leading-tight text-primaryNavy">Sit amet</h3>
+        <p className="m-0 text-[15px] font-normal leading-normal text-primaryNavy">Consectetur.</p>
+        <p className="mt-[14px] border-t border-[#d7e0ec] pt-[14px] text-[15px] font-normal leading-normal text-inkMuted">Quis nostrud exercitation ullamco.</p>
+      </li>
+    </ol>
+  </div>
+</section>`,
+};
+
+Object.entries(SAMPLE_CODE).forEach(([id, source]) => {
+  const pre = document.getElementById(id);
+  pre.textContent = source;
+});
+document.querySelectorAll('[data-copy]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    copy(SAMPLE_CODE[btn.dataset.copy]);
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.textContent = 'Copy'; }, 1200);
+  });
 });
 
 /* ---- TYPOGRAPHY ---- */
