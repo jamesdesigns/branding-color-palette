@@ -175,6 +175,23 @@
     font-family: "SF Mono", ui-monospace, Menlo, monospace;
   }
   .ref-item .ref-val { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ref-note {
+    border-radius: 6px; padding: 10px 12px; margin-bottom: 6px;
+    border: 1px solid rgba(0, 52, 113, 0.12);
+  }
+  .ref-note-preferred { background: var(--primary-ice); }
+  .ref-note-eventual { background: var(--green-pale); }
+  .ref-note-row {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  }
+  .ref-note .ref-cls {
+    font-size: 12.5px; color: var(--primary-navy); font-weight: 600;
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+  }
+  .ref-note .ref-val { font-size: 12.5px; color: var(--primary-navy); font-weight: 600; }
+  .ref-note p {
+    margin: 6px 0 0; font-size: 12px; line-height: 1.45; color: var(--ink-muted);
+  }
   .ref-swatch { width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(0,0,0,.1); flex-shrink: 0; }
   .ref-val-wrap { display: flex; align-items: center; gap: 8px; }
   .spec-pill .lbl { font-size: 11px; color: #9aa0a8; }
@@ -784,6 +801,12 @@ BODY.forEach(t => bWrap.appendChild(typeRow(t)));
 const REFERENCE = [
   { group:'Font Family', items:[
     { cls:'font-sans', val:'ui-sans-serif, system-ui, sans-serif' },
+    { note:true, tone:'ref-note-preferred', cls:'font-sans (preferred)', val:'Inter',
+      face:'"Inter", sans-serif',
+      text:'Inter is the preferred webfont.' },
+    { note:true, tone:'ref-note-eventual', cls:'font-sans (eventual)', val:'Graphik',
+      face:'Graphik, ui-sans-serif, sans-serif',
+      text:'Graphik is the eventual webfont, once the team purchases it for web use and the rights to use it.' },
   ]},
   { group:'Font Size', items:[
     { cls:'text-4xl',         val:'36px · 2.25rem' },
@@ -828,6 +851,27 @@ REFERENCE.forEach(g => {
   h.textContent = g.group;
   col.appendChild(h);
   g.items.forEach(it => {
+    if (it.note) {
+      const note = document.createElement('div');
+      note.className = 'ref-note ' + it.tone;
+      const val = document.createElement('span');
+      val.className = 'ref-val';
+      val.textContent = it.val;
+      if (it.face) val.style.fontFamily = it.face;
+      const row = document.createElement('div');
+      row.className = 'ref-note-row';
+      const cls = document.createElement('span');
+      cls.className = 'ref-cls';
+      cls.textContent = it.cls;
+      row.appendChild(cls);
+      row.appendChild(val);
+      const text = document.createElement('p');
+      text.textContent = it.text;
+      note.appendChild(row);
+      note.appendChild(text);
+      col.appendChild(note);
+      return;
+    }
     const btn = document.createElement('button');
     btn.className = 'ref-item';
     const swatch = it.color ? `<span class="ref-swatch" style="background:${it.color}"></span>` : '';
