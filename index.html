@@ -29,6 +29,8 @@
     --gray:           #C6D0DC;
     --gray-pale:      #DDE7F2;
     --gray-ice:       #E8F3FB;
+    /* ---- TEXT ---- */
+    --ink-muted:      #5C6A82;
 
     --ink: #1c1e22;
     --muted: #6a6f77;
@@ -107,6 +109,7 @@
   .name { font-size: 13px; font-weight: 600; margin: 10px 0 6px; }
   .meta { font-size: 11px; line-height: 1.55; color: var(--muted); font-variant-numeric: tabular-nums; }
   .meta .hex { color: var(--ink); font-weight: 600; }
+  .meta .cls { color: var(--ink); font-weight: 600; font-family: "SF Mono", ui-monospace, Menlo, monospace; }
 
   /* ---- CSS VARS BLOCK ---- */
   .code-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
@@ -296,7 +299,7 @@
     <div class="card-head">
       <div>
         <p class="section-label">Color Palette</p>
-        <p class="section-sub">Primary and secondary brand colors with HEX, RGB, and CMYK values.</p>
+        <p class="section-sub">Primary, secondary, and body text colors with HEX, RGB, and CMYK values.</p>
       </div>
     </div>
     <div class="top">
@@ -309,6 +312,10 @@
         <div>
           <p class="group-label">Secondary</p>
           <div class="grid" id="grid-secondary"></div>
+        </div>
+        <div>
+          <p class="group-label">Body text</p>
+          <div class="grid" id="grid-text"></div>
         </div>
       </div>
     </div>
@@ -427,6 +434,9 @@ const SECONDARY = [
   { key:'gray-pale',   name:'Gray Pale',   hex:'DDE7F2', rgb:'221, 231, 242',cmyk:'12, 4, 1, 0' },
   { key:'gray-ice',    name:'Gray Ice',    hex:'E8F3FB', rgb:'232, 243, 251',cmyk:'8, 1, 0, 0' },
 ];
+const TEXT = [
+  { key:'ink-muted', name:'Ink Muted', hex:'5C6A82', rgb:'92, 106, 130', cmyk:'29, 18, 0, 49', cls:'text-inkMuted' },
+];
 
 /* ---- copy helper ---- */
 function copy(text) {
@@ -448,6 +458,7 @@ function buildGrid(el, data) {
       </div>
       <div class="name">${c.name}</div>
       <div class="meta">
+        ${c.cls ? `<span class="cls">${c.cls}</span><br>` : ''}
         <span class="hex">HEX #${c.hex}</span><br>
         RGB ${c.rgb}<br>
         CMYK ${c.cmyk}
@@ -463,6 +474,7 @@ function buildGrid(el, data) {
 }
 buildGrid(document.getElementById('grid-primary'), PRIMARY);
 buildGrid(document.getElementById('grid-secondary'), SECONDARY);
+buildGrid(document.getElementById('grid-text'), TEXT);
 
 /* ---- color wheel (concentric arcs) ---- */
 /* Each segment = outer (deep) / mid (base) / inner (pale) trio, clockwise from top. */
@@ -516,6 +528,8 @@ function cssLines() {
     ...PRIMARY.map(line),
     '  <span class="tok-cmt">/* Secondary */</span>',
     ...SECONDARY.map(line),
+    '  <span class="tok-cmt">/* Text */</span>',
+    ...TEXT.map(line),
     '}'
   ].join('\n');
   const plain = [
@@ -524,6 +538,8 @@ function cssLines() {
     ...PRIMARY.map(raw),
     '  /* Secondary */',
     ...SECONDARY.map(raw),
+    '  /* Text */',
+    ...TEXT.map(raw),
     '}'
   ].join('\n');
   return { html, plain };
